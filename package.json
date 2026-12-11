@@ -1,0 +1,46 @@
+{
+  "name": "zh-anti-slop",
+  "version": "1.0.0",
+  "description": "Chinese prose & fiction anti-AI-slop toolkit, CLI, and Antigravity plugin.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@12.9.0",
+  "bin": {
+    "zh-anti-slop": "./dist/cli.mjs",
+    "zh-anti-slop-mcp": "./dist/mcp.mjs"
+  },
+  "files": [
+    "plugin.json",
+    "mcp_config.json",
+    "dist",
+    "data",
+    "rules",
+    "skills",
+    "agents",
+    "assets",
+    "examples",
+    "scripts/install.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "cli": "node dist/cli.mjs",
+    "mcp": "node dist/mcp.mjs",
+    "install-plugin": "node scripts/install.mjs install",
+    "doctor": "node scripts/install.mjs doctor",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check:dist": "node scripts/build.mjs --check",
+    "check": "pnpm run typecheck && pnpm run check:dist && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

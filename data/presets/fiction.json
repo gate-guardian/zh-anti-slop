@@ -1,0 +1,265 @@
+{
+  "id": "fiction",
+  "description": "Profile for Chinese novels and narrative fiction (enables dialogue splitting, chapter-ending elevation checks, fiction word-family/syntax/dialogue budgets, fiction proximity watchlists & stop-words, and tighter narrative pacing).",
+  "densityBudgets": [
+    {
+      "id": "wen-family",
+      "category": "词族",
+      "label": "「温」字辈词族",
+      "scope": "all",
+      "pattern": "温热|温润|温软|温柔|温声|温吞|温暖|温煦|温存",
+      "maxPer1k": 3.0,
+      "minCount": 4,
+      "hint": "单篇「温」字辈过密，改用发烫、潮热、软滑、轻缓等具体感官词分散表达"
+    },
+    {
+      "id": "reflex-opener",
+      "category": "词族",
+      "label": "惯性心理起手词",
+      "scope": "narration",
+      "pattern": "忍不住|下意识|不由得|不禁|没来由|不由自主|情不自禁",
+      "maxPer1k": 2.5,
+      "minCount": 4,
+      "hint": "动作前过多垫「下意识/忍不住」，省去起手词，照实写角色动作"
+    },
+    {
+      "id": "daizhe-mood",
+      "category": "句法",
+      "label": "「带着/噙着…」情绪伴随句",
+      "scope": "narration",
+      "pattern": "(?:带着|噙着|挂着|透着|浮出|藏着|泛起|漾起|勾起)(?:一点|几分|一丝|一抹|一股|一缕|些许|淡淡|微微|某种|藏不住)",
+      "maxPer1k": 1.6,
+      "minCount": 3,
+      "hint": "高频使用「带着/噙着几分/一点…」容易显套路，改写动作、语调或神情"
+    },
+    {
+      "id": "while-glue",
+      "category": "句法",
+      "label": "「一边…一边…」动作粘连",
+      "scope": "narration",
+      "pattern": "一边[^。！？；\\n]{1,18}一边",
+      "maxPer1k": 1.8,
+      "minCount": 3,
+      "hint": "过多用「一边…一边…」把两个动作糊成一句，拆成先后短句更有画面节奏"
+    },
+    {
+      "id": "lingren-feeling",
+      "category": "句法",
+      "label": "「让人/令我…」被动感受句",
+      "scope": "narration",
+      "pattern": "(?:让人|令人|叫人|使人|让我|令我|使我)(?:忍不住|不由|差点|几乎|莫名|感到|觉得|窒息|心惊|发慌|发麻|心头一(?:紧|沉|颤|震))",
+      "maxPer1k": 1.5,
+      "minCount": 3,
+      "hint": "别用「让人觉得/让我感到」代替现场画面，写清引发这种感受的物件与动静"
+    },
+    {
+      "id": "body-tic-family",
+      "category": "词族",
+      "label": "肢体微表情与解剖部位词",
+      "scope": "narration",
+      "pattern": "掌心|指尖|嘴角|唇角|眉心|眉头|眉宇|耳尖|耳根|脊背|眼尾|眼角|喉间|喉头|下颌|虎口|眼底|瞳孔|指节|指腹|眼眶|眼眸|喉结|锁骨|肋骨|迎面骨|尾椎|胃袋|后槽牙|咬肌",
+      "maxPer1k": 3.0,
+      "minCount": 4,
+      "hint": "叙述中反复依赖局部部位词或「形容词＋身体部位」堆砌，改用全身姿态、走位或具体物件动作"
+    },
+    {
+      "id": "nominalized-verb",
+      "category": "句法",
+      "label": "弱动词名词化",
+      "scope": "narration",
+      "pattern": "(?:进行|做出|作出|予以|加以)(?:了|过|着)?(?:一次|一番|深入|仔细|全面|有效|彻底|充分|详细|进一步)?的?[\\u4e00-\\u9fff]{2,4}",
+      "maxPer1k": 2.5,
+      "minCount": 4,
+      "hint": "少用「进行观察 / 做出决定」这类泛动词加抽象名词，改回具体动作动词"
+    },
+    {
+      "id": "fiction-micro-cliche",
+      "category": "词族",
+      "label": "小说陈套微动作与气氛词",
+      "scope": "narration",
+      "pattern": "嘴角勾起一抹|嘴角微微上扬|嘴角扬起|唇角微扬|眼底闪过一丝|眼里闪过一丝|眼中闪过一丝|喉结滚动|骨节泛白|指节发白|心跳漏了一拍|大脑一片空白|空气仿佛凝固|时间仿佛静止|深吸一口气|沉默片刻|难以言喻|似笑非笑|瞳孔骤缩|眼底笑意更深|眼眸(?:里|中)?(?:溢满|闪过|涌动|泛起)|三分[^，。！？之\\n]{1,5}[，,]?七分(?!之)|薄茧|四肢百骸|映入眼帘|心湖投石|并不存在的灰尘|胸口起伏|小兽|受惊的小鹿|珍珠般|星辰般|星星般|宝石般|瞳孔地震|呼吸一滞|倒吸一口凉气|倒吸一口冷气|咽了(?:一口|口)(?:唾沫|口水)|心脏漏|血液倒流|血液逆流|蝶翼|红得(?:像要|能|似要)?滴|窜上天灵盖|窜上头皮|雪松|檀香|苦橙|龙涎香|冷杉|臭氧|寒潭眸|不见底|心尖|修长分明|骨节分明|砂纸|大提琴|落针可闻|针落可闻|拧出水来|泛起涟漪|投入湖心|做错事的孩子|上位者|不容置疑|威压|睥睨|捕食者|面具[^，。！？\\n]{0,6}(?:裂痕|碎裂|剥落|裂开)",
+      "maxPer1k": 1.2,
+      "minCount": 2,
+      "hint": "小说叙述中高频复用现成微表情、气氛套语与陈旧比喻搭配，改写为贴合场景物件的动作与生理反应"
+    },
+    {
+      "id": "dialogue-tag-cliche",
+      "category": "句法",
+      "label": "冗余副词说话标签",
+      "scope": "narration",
+      "pattern": "(?:淡淡|轻轻|缓缓|低声|轻声|冷冷|平静|若有所思|不紧不慢|意味深长|漫不经心)地?(?:说道|道|开口|问道|回答道|低语|呢喃|提醒道|补充道)",
+      "maxPer1k": 1.2,
+      "minCount": 2,
+      "hint": "对话前后重复垫用「淡淡地说道」类修饰标签，动作已表明说话者时改用手头举动衔接台词"
+    },
+    {
+      "id": "dialogue-bookish",
+      "category": "对话",
+      "label": "角色对白书面连词",
+      "scope": "dialogue",
+      "pattern": "然而|因此|不仅[^，。！？\\n]{1,12}[，,]?(?:而且|更)|并非[^，。！？\\n]{1,12}[，,]?而是|总而言之|换句话说|某种意义上|归根结底|与此同时|毋庸置疑|换言之",
+      "maxPer1k": 2.0,
+      "minCount": 2,
+      "hint": "人物对话里书面连接词过密，改用贴合角色口吻的短句停顿和口语转折"
+    },
+    {
+      "id": "fiction-telling-cliche",
+      "category": "句法",
+      "label": "小说预告说明与精确停顿套路",
+      "scope": "narration",
+      "pattern": "(?:静|安静|沉默)了(?:两|三|几|两三|三四|五六|好几)秒|(?:非但|不仅)没[有]?[^，。！？\\n]{1,12}[，,]?反而|(?:令人|让人)(?:难以置信|惊叹|震惊|意外)的是|更让[我他她人][^，。！？\\n]{1,6}的是|从这一刻起|一切都将|空气中弥漫着|倒没见半点|没有丝毫|不显半分",
+      "maxPer1k": 1.2,
+      "minCount": 2,
+      "hint": "用具体声响、动作与别处的反应代替「沉默了三秒」式精确停顿、反向否定自证与预告式感叹"
+    },
+    {
+      "id": "translationese-frame",
+      "category": "句法",
+      "label": "翻译腔指称与程度套式",
+      "scope": "narration",
+      "pattern": "名为[^，。！？\\n]{1,10}的|如此[^，。！？\\n]{1,8}[，,]?以至于|引以为傲的",
+      "maxPer1k": 1.5,
+      "minCount": 2,
+      "hint": "去掉「名为…的 / 如此…以至于 / 引以为傲的」等欧化翻译腔套式，改用中文主动短句直写"
+    },
+    {
+      "id": "jargon-science",
+      "category": "词族",
+      "label": "出戏的现代学科与说明书词",
+      "scope": "narration",
+      "pattern": "多巴胺|内啡肽|肾上腺素|荷尔蒙|皮质醇|心理防线|防卫机制|心理暗示|应激反应|条件反射|巴甫洛夫|创伤后应激|PTSD|潜意识|领地意识|宣示主权|占有欲|磁场|张力",
+      "maxPer1k": 0.8,
+      "minCount": 2,
+      "hint": "旁白混入现代心理/生理学科词和说明书说理腔破坏沉浸感，换回贴合题材与时代的画面化描写"
+    }
+  ],
+  "hardPatterns": [
+    {
+      "id": "de-hen-shell",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "(?:拉|压|沉|拖|吊|垂|绷|攥|捏)得很(?:长|低|重|深|远|紧|慢|轻)",
+      "hint": "「影子拉得很长/雷云压得很低」式慢镜头写法，直接写结果状态或换具体量度"
+    },
+    {
+      "id": "uncontrolled-verb",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "不受控制地",
+      "hint": "「心脏不受控制地狂跳」式失控特写套路，改成主动动作或具体的生理反应"
+    },
+    {
+      "id": "mengdi-jerk",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "猛地一(?:缩|颤|沉|怔|跳|抽|震|惊|瞪|顿|闪)",
+      "hint": "「瞳孔猛地一缩」式身体特写套路，换实际反应或直接陈述"
+    },
+    {
+      "id": "quantified-parallel",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "每一次呼吸都|每一步都踩|每一步都走|每一下心跳都|每一根神经都",
+      "hint": "「每一次呼吸都…」式量化排比写法，删掉大半，改用人物的具体行动来写"
+    },
+    {
+      "id": "guan-simile",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "像灌了",
+      "hint": "「双腿像灌了铅」式模糊比喻，写实在的身体反应"
+    },
+    {
+      "id": "hear-self",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "能?听见自己的|能?感觉到自己的|数着自己的",
+      "hint": "「能听见自己的心跳」式内心独白过渡，删掉，直接写接下来发生的事"
+    },
+    {
+      "id": "muffled-sound",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "发出一声?沉闷的|爆发出震耳欲聋的|传来一阵?(?:沉闷|震耳欲聋)的",
+      "hint": "「发出沉闷的声响」式抽象声响修辞，换具体拟声词或直接省略"
+    },
+    {
+      "id": "fiction-verb-tic",
+      "category": "词族",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "渗出|纹丝不动|若有若无|咬紧牙关|踉跄|扑面而来|踟蹰|细密的汗珠|靠在椅背上|睁开眼",
+      "hint": "AI 高频动词癖与感官特写词（实测高 ρ），换贴合场景的具体动作"
+    },
+    {
+      "id": "huayin-tag",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "话音[未刚]落|话还没说完",
+      "hint": "「话音未落」式对话衔接套语，直接写接续动作"
+    },
+    {
+      "id": "model-default-name",
+      "category": "词族",
+      "scope": "all",
+      "severity": "suggestion",
+      "pattern": "沈砚|陈默|林默|林渊|林越|楚云|楚玄风|杨墨|陆沉|陆清漓",
+      "minCount": 2,
+      "hint": "DeepSeek 自由命名默认值池（砚/默/沉/渊一类偏文气的字），同篇人名池里出现两个以上才报；人名自己起，不用模型的默认值"
+    },
+    {
+      "id": "dao-tag-fancy",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "[^，。！？「」\\s]{1,4}(?:沉声|厉声|朗声|柔声|幽幽|淡声|低喝|缓声|闷声|哑声|寒声)道",
+      "hint": "花饰说话标签一律改「说」，对话张力交给台词本身"
+    }
+  ],
+  "parsing": {
+    "splitDialogue": true,
+    "skipBlockStartPatterns": ["^<(?:details|summary|thinking|status|stats?|state|ooc|panel|sys|system)[\\s>/]"]
+  },
+  "rhythm": {
+    "longParagraphChars": 180,
+    "minLongParagraphStreak": 3
+  },
+  "endings": {
+    "endingCheckLines": 2,
+    "endingPatterns": [
+      "(?:他|她|我|他们)知道[，,][^。！？\\n]{0,12}(?:这一切|从这一刻起|真正的|一切都将|再也回不去|才刚刚开始)",
+      "从(?:这一刻|此刻|今夜|今天)起[，,][^。！？\\n]{0,16}(?:一切|再也|彻底|命运|改变)",
+      "(?:真正的|更大的)(?:考验|风暴|挑战|博弈|战争|旅程|故事|秘密)[^。！？\\n]{0,8}才(?:刚刚|正式)开始",
+      "这一切[^。！？\\n]{0,10}(?:才刚刚开始|或许只是开始|都将改变|注定)",
+      "(?:未来的路|前方的路)[^。！？\\n]{0,12}(?:还很长|充满未知|才刚刚)",
+      "(?:你|您|咱们)[^，。！？\\n]{0,12}？\\s*$"
+    ]
+  },
+  "proximity": {
+    "watchTerms": [
+      "滚烫", "发烫", "灼热", "温热", "湿润", "潮湿", "微光", "笑意", "暖意", "寒意", "冷意",
+      "低声", "轻声",
+      "掌心", "指尖", "嘴角", "眉心", "眉头", "耳尖", "耳根", "脊背", "眼尾", "眼角", "喉间", "喉头", "下颌", "虎口",
+      "颤栗", "发软", "紧绷", "僵硬", "凝重", "恍惚", "炽热", "炙热", "滑腻", "粘稠", "黏稠",
+      "诡异", "猛然", "猛地", "一抹",
+      "冰冷", "无声", "弥漫", "气息", "凝固", "眼底", "瞳孔", "指节", "眼眶", "静静", "默默", "深处", "阴影"
+    ]
+  },
+  "crossDoc": {
+    "stopWords": [
+      "半步", "三步", "一步", "身前", "身上", "手里", "手中", "手背", "手指", "手掌", "双手",
+      "看见", "听见",
+      "今晚", "昨晚", "今早",
+      "我把", "她的", "她在", "她是", "他的", "他在", "他是",
+      "妈妈", "姐姐", "父亲", "母亲", "老爷", "孩子"
+    ]
+  }
+}

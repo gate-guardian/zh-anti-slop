@@ -1,0 +1,42 @@
+{
+  "id": "wuxia-example",
+  "description": "Custom preset example: add genre hardPatterns (optional severity: suggestion | warning; negated character classes in pattern should exclude \\n such as [^，。\\n]), disable built-in budgets, override existing budget thresholds partially by id, and tune rhythm thresholds.",
+  "disabledBudgets": [
+    "wen-family"
+  ],
+  "densityBudgets": [
+    {
+      "id": "simile-hedge",
+      "maxPer1k": 1.8,
+      "minCount": 3
+    }
+  ],
+  "hardPatterns": [
+    {
+      "id": "wuxia-cliche-qi",
+      "category": "武侠套话",
+      "scope": "narration",
+      "severity": "warning",
+      "pattern": "丹田一热|内力如潮水般|浑身气势节节攀升",
+      "hint": "用呼吸节奏、步法重心、兵刃吃劲与肌肉紧绷替代抽象内力修辞"
+    },
+    {
+      "id": "wuxia-mild-filler",
+      "category": "武侠套话",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "抱拳朗声道",
+      "minCount": 2,
+      "hint": "对话已有神态或动作提示时，可略去这类重复开场套式（minCount=2：单篇命中两次以上才报）"
+    }
+  ],
+  "parsing": {
+    "skipBlockStartPatterns": [
+      "^【(?:武学|功法)[^】]*】"
+    ]
+  },
+  "rhythm": {
+    "longParagraphChars": 200,
+    "minLongParagraphStreak": 3
+  }
+}

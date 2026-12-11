@@ -1,0 +1,12 @@
+{
+  "name": "zh-anti-slop",
+  "displayName": "ZH Anti-Slop",
+  "version": "1.0.0",
+  "description": "Chinese prose & fiction two-stage writing & anti-AI-slop toolkit: positive always-on style rules and drafting skill, paired with computational stylometry, cross-document repeat detection, post-draft review skill, and an isolated read-only auditor subagent.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "使用 zh-style-guide 起草这一章或专栏文章的正文，注重动作白描、人物说话区分度与长短句交替",
+    "用 zh-anti-slop 对这篇文章或选定段落做文体统计检查，并输出带行号的去 AI 味修改建议",
+    "委派 zh-slop-reviewer 只读子代理，结合 forensics 跨篇重复词检测分三步审校我的草稿"
+  ]
+}

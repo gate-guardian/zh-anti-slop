@@ -1,0 +1,205 @@
+{
+  "id": "base",
+  "description": "Genre-agnostic universal Chinese prose baseline: 9 shared word-family, punctuation & syntax density budgets, line-level rules, universal proximity & cross-document watchlists/stop-words, and core rhythm thresholds.",
+  "densityBudgets": [
+    {
+      "id": "simile-hedge",
+      "category": "词族",
+      "label": "模糊比喻词",
+      "scope": "narration",
+      "pattern": "仿佛|似乎|宛如|犹如|好似|如同|恍若|恍如|仿若|恰似|像[^，。！？\\n]{1,12}(?:一样|似的|一般)",
+      "maxPer1k": 2.2,
+      "minCount": 4,
+      "hint": "模糊比喻词偏密，能直接写清画面或事实就去掉仿佛/似乎"
+    },
+    {
+      "id": "weak-adverb",
+      "category": "词族",
+      "label": "弱副词堆砌",
+      "scope": "narration",
+      "pattern": "微微|轻轻|缓缓|淡淡|极其|近乎|骤然|猛地|悄然|静静|默默|隐约",
+      "maxPer1k": 4.5,
+      "minCount": 6,
+      "hint": "弱副词修饰过密，改用贴切动词替代「副词+泛动词」"
+    },
+    {
+      "id": "dash",
+      "category": "句法",
+      "label": "解释性破折号",
+      "scope": "narration",
+      "pattern": "——",
+      "maxPer1k": 1.5,
+      "minCount": 3,
+      "hint": "正文中解释性破折号偏密，改用逗号、句号、冒号或括号"
+    },
+    {
+      "id": "de-modifier-chain",
+      "category": "句法",
+      "label": "「的」字连叠修饰链",
+      "scope": "narration",
+      "pattern": "(?:[\\u4e00-\\u9fff]{2,4}|[我他她它你您])(?<!目)的(?![确士话])[\\u4e00-\\u9fff]{1,4}(?<!目)的(?![确士话])[\\u4e00-\\u9fff]{1,3}",
+      "maxPer1k": 3.0,
+      "minCount": 4,
+      "hint": "连续「XX的XX的XX」修饰链偏多，拆掉多余形容词，改用光杆名词与贴切动词"
+    },
+    {
+      "id": "antithesis-skeleton",
+      "category": "句法",
+      "label": "对比/排比句法骨架",
+      "scope": "narration",
+      "pattern": "不是[^，。！？\\n]{1,16}[，,]?而是|并非[^，。！？\\n]{1,16}[，,]?而是|不再是[^，。！？\\n]{1,16}[，,]?而是|不在于[^，。！？\\n]{1,16}[，,]?而在于|与其(?:说)?[^，。！？\\n]{1,16}[，,]?不如(?:说)?|没有[^，。！？\\n]{1,12}[，,]?(?:只有|反而)|既(?!然|往|定|成|便)[^，。！？\\n]{1,12}[，,]?又|既不[^，。！？\\n]{1,12}[，,]?也不|不仅[^，。！？\\n]{1,16}[，,]?(?:而且|更是|更)|没有[^，。！？\\n]{1,10}[，,]?也没有|不是[^，。！？\\n]{1,16}[，,]?也不是|取而代之的是|看似[^，。！？\\n]{1,16}[，,]?实则|表面[^，。！？\\n]{1,12}[，,]?实际|你以为[^，。！？\\n]{1,16}[，,]?其实",
+      "maxPer1k": 1.2,
+      "minCount": 3,
+      "hint": "双栏对比/排比句法骨架偏密，改为正面陈述或实在细节拆分"
+    },
+    {
+      "id": "exclamation",
+      "category": "标点",
+      "label": "感叹号",
+      "scope": "narration",
+      "pattern": "[！!]",
+      "maxPer1k": 2.0,
+      "minCount": 4,
+      "hint": "感叹号偏密，改靠准确动词与事实细节支撑语气"
+    },
+    {
+      "id": "ellipsis",
+      "category": "标点",
+      "label": "省略号",
+      "scope": "narration",
+      "pattern": "……|\\.\\.\\.",
+      "maxPer1k": 2.0,
+      "minCount": 4,
+      "hint": "省略号偏多，仅用于实际语意中断或节略，不用作句间过渡填充"
+    },
+    {
+      "id": "semicolon",
+      "category": "标点",
+      "label": "分号",
+      "scope": "narration",
+      "pattern": "；",
+      "maxPer1k": 3.5,
+      "minCount": 4,
+      "hint": "分号级联让单句承载过多层次，可拆句就拆；确有并列层级或逻辑对应的保留"
+    },
+    {
+      "id": "european-passive",
+      "category": "句法",
+      "label": "欧式被动句式",
+      "scope": "narration",
+      "pattern": "被[^，。！？；\\n]{1,12}所[\\u4e00-\\u9fff]|被[^，。！？；\\n]{0,12}(?:进行|予以|加以)[\\u4e00-\\u9fff]{1,4}",
+      "maxPer1k": 1.5,
+      "minCount": 3,
+      "hint": "欧式被动句式偏密，改为主动句或中文无标记被动，以真实动作主体起句"
+    }
+  ],
+  "hardPatterns": [
+    {
+      "id": "hedge-stack",
+      "category": "限定词堆叠",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "(?:也许|或许|大概|说不定|恐怕|疑似|可能)(?:[也又还就都])?(?:也许|或许|大概|说不定|恐怕|疑似|可能)",
+      "hint": "同义限定词连用只留一层，确实需要表达的不确定性照常写"
+    },
+    {
+      "id": "dang-shi-clause",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "当(?=\\S)[^，。\n]{2,20}(?<!的时候)时，",
+      "hint": "「当…时」前置从句是翻译腔句式，删「当」「时」让从句直接作前一分句；确实需要标明时点时保留"
+    },
+    {
+      "id": "topic-shell",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "(?:对于(?=\\S)[^，。\n]{2,15}来说|对(?=\\S)[^，。\n]{2,15}而言|就(?=\\S)[^，。\n]{2,15}而言|在(?=\\S)[^，。\n]{2,12}方面)",
+      "hint": "前置话题套语冗余，对象本来作主语时删掉套语，让对象回到主语位置"
+    },
+    {
+      "id": "opener-announcer",
+      "category": "句法",
+      "scope": "narration",
+      "pattern": "(?:^|(?<=[。！？；]))[\\t ]{0,3}(?:说白了|说穿了|先说结论|一句话总结)[，,]",
+      "hint": "开场宣告语自带元叙述，删掉直接给判断；对话中的口语用法不在此列"
+    },
+    {
+      "id": "long-attributive",
+      "category": "句法",
+      "scope": "narration",
+      "severity": "suggestion",
+      "pattern": "(?:一个|一种|一套|一项|一条|一款|一家|一篇|一份|一件|这种|这个|这项|这类|这些|那些|那种|某个|某种|一系列|诸多|每个|大批)(?=\\S)[^，。、；：！？\n]{15,}的[\\u4e00-\\u9fff]{2,5}",
+      "hint": "中心名词前置修饰超 15 字阅读受阻，拆成两个分句；专有长名称属正常用法"
+    }
+  ],
+  "parsing": {
+    "splitDialogue": false,
+    "skipBlockStartPatterns": []
+  },
+  "rhythm": {
+    "longParagraphChars": 240,
+    "minLongParagraphStreak": 4,
+    "hrMinCount": 0
+  },
+  "endings": {
+    "endingCheckLines": 0,
+    "endingMinHanzi": 400,
+    "endingPatterns": []
+  },
+  "structure": {
+    "fragmentRunMinCount": 0,
+    "fragmentMaxHanzi": 15,
+    "whHeadingMinCount": 0,
+    "duplicateMinHanzi": 15
+  },
+  "proximity": {
+    "windowChars": 240,
+    "minCount": 3,
+    "watchTerms": [
+      "仿佛", "似乎", "隐约", "悄然", "骤然",
+      "一丝", "沉重", "压抑", "缓缓", "轻轻", "微微", "淡淡"
+    ]
+  },
+  "severity": {
+    "warningRatio": 1.5
+  },
+  "crossDoc": {
+    "window": 10,
+    "minDocs": 3,
+    "minCoverage": 0.6,
+    "minPer1k": 0.8,
+    "minTotalCount": 6,
+    "lintMinPer1k": 1.0,
+    "lintMaxItems": 5,
+    "boardMaxItems": 12,
+    "focusMinCount": 2,
+    "minG2": 6.63,
+    "minLogRatio": 1.0,
+    "maxDP": 0.65,
+    "phraseMinPer1k": 0.5,
+    "phraseMinTotalCount": 4,
+    "phraseLintMinPer1k": 0.6,
+    "phraseMinG2": 10.83,
+    "phraseMinChars": 4,
+    "phraseMaxChars": 12,
+    "budgetMinCoverage": 0.6,
+    "budgetWindowRatio": 1.0,
+    "stopWords": [
+      "一个", "一下", "一点", "一阵", "一层", "一片", "一道", "一声", "一双", "一只", "一条", "一根", "一圈", "一寸", "一边",
+      "大家", "人们", "自己", "什么", "怎么", "这么", "那么", "这个", "那个", "这里", "那里", "时候", "东西", "地方", "里面", "外面", "上面", "下面",
+      "已经", "没有", "不是", "只是", "还是", "但是", "可是", "不过", "因为", "所以", "如果", "虽然", "然后", "接着", "随后",
+      "突然", "忽然", "慢慢", "不知道", "看起来", "听起来", "知道", "觉得", "完全", "彻底", "果然", "原来", "本来",
+      "居然", "竟然", "依然", "依旧", "还有", "起来", "下去", "出来", "进去", "过来", "回来", "下来", "上去",
+      "出了", "到了", "一样", "一般", "似的",
+      "刚才", "此刻", "现在", "以前", "后来", "明天", "昨天", "今天",
+      "我的", "我在", "我是", "我也", "我们", "你们", "他们", "她们",
+      "或者", "以及", "同时", "而且", "并且", "于是", "否则", "可以", "能够", "应该",
+      "需要", "必须", "不要", "不能", "避免", "保持", "使用", "采用", "通过", "进行",
+      "比如", "例如", "通常", "往往", "主要", "基本", "直接", "具体", "其他",
+      "其余", "任何", "所有", "这些", "那些", "其中", "之后", "之前", "以下",
+      "以上", "关于", "对于", "作为", "按照", "根据", "由于", "为了", "以便"
+    ]
+  }
+}
